@@ -3,12 +3,15 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0C1526">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1526'/%3E%3Cpath d='M16 26.5C16 26.5 5 19.3 5 11.4C5 7.4 8.2 4.2 12.1 4.2C14.3 4.2 16 5.4 16 6.9C16 5.4 17.7 4.2 19.9 4.2C23.8 4.2 27 7.4 27 11.4C27 19.3 16 26.5 16 26.5Z' fill='%23E9B9B4'/%3E%3C/svg%3E">
     <title>Queda aceptado</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Work+Sans:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Work+Sans:wght@300;400;500;600&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -17,17 +20,18 @@
             --accent: #E9B9B4;
             --accent-hover: #B5697A;
             --glass-bg: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1)
+            --glass-border: rgba(255, 255, 255, 0.1);
         }
 
         * {
             margin: 0;
             padding: 0;
-            box-sizing: border-box
+            box-sizing: border-box;
         }
 
         html {
-            scroll-behavior: smooth
+            scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
         body {
@@ -39,20 +43,21 @@
             font-weight: 400;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
-            min-height: 100vh
+            min-height: 100svh;
+            min-height: 100dvh;
         }
 
         @keyframes gradientBG {
             0% {
-                background-position: 0% 50%
+                background-position: 0% 50%;
             }
 
             50% {
-                background-position: 100% 50%
+                background-position: 100% 50%;
             }
 
             100% {
-                background-position: 0% 50%
+                background-position: 0% 50%;
             }
         }
 
@@ -62,7 +67,7 @@
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--glass-border);
             box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.3);
-            border-radius: 24px
+            border-radius: 24px;
         }
 
         h1,
@@ -70,12 +75,12 @@
         h3,
         .display {
             font-family: 'Playfair Display', serif;
-            font-weight: 600
+            font-weight: 600;
         }
 
         ::selection {
             background: var(--accent);
-            color: #0C1526
+            color: #0C1526;
         }
 
         .eyebrow {
@@ -84,79 +89,79 @@
             text-transform: uppercase;
             color: var(--accent);
             font-weight: 600;
-            margin-bottom: 0.5rem
+            margin-bottom: 0.5rem;
         }
 
         .floating-bg {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100dvh;
             pointer-events: none;
             z-index: -1;
-            overflow: hidden
+            overflow: hidden;
         }
 
         .floating-heart {
             position: absolute;
             animation: floatHeart linear infinite;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-            opacity: 0
+            opacity: 0;
         }
 
         .floating-heart svg {
             width: 100%;
-            height: 100%
+            height: 100%;
         }
 
         @keyframes floatHeart {
             0% {
                 transform: translateY(110vh) rotate(-15deg) scale(1);
-                opacity: 0
+                opacity: 0;
             }
 
             10% {
-                opacity: 0.4
+                opacity: 0.4;
             }
 
             90% {
-                opacity: 0.4
+                opacity: 0.4;
             }
 
             100% {
                 transform: translateY(-10vh) rotate(15deg) scale(0.8);
-                opacity: 0
+                opacity: 0;
             }
         }
 
         .reveal {
             opacity: 0;
             transform: translateY(30px);
-            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1)
+            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
         .reveal.in {
             opacity: 1;
-            transform: translateY(0)
+            transform: translateY(0);
         }
 
         section {
             padding: 6rem 1.5rem;
             max-width: 800px;
-            margin: 0 auto
+            margin: 0 auto;
         }
 
         .section-head {
             text-align: center;
-            margin-bottom: 3.5rem
+            margin-bottom: 3.5rem;
         }
 
         .section-head h2 {
             font-size: clamp(2rem, 5vw, 2.8rem);
             font-style: italic;
             color: var(--text-dark);
-            margin-top: 0.5rem
+            margin-top: 0.5rem;
         }
 
         .celebration-hero {
@@ -166,7 +171,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 3rem 1.5rem
+            padding: 3rem 1.5rem;
         }
 
         .celebration-title {
@@ -175,14 +180,15 @@
             color: var(--accent);
             margin-bottom: 1rem;
             opacity: 0;
-            animation: rise 1s ease forwards
+            animation: rise 1s ease forwards;
         }
 
         .celebration-sub {
             color: var(--text-muted);
             font-size: 1.1rem;
+            line-height: 1.65;
             opacity: 0;
-            animation: rise 1.2s ease forwards
+            animation: rise 1.2s ease forwards;
         }
 
         .celebration-date {
@@ -192,156 +198,89 @@
             color: var(--accent);
             font-size: 1.2rem;
             opacity: 0;
-            animation: rise 1.4s ease forwards
+            animation: rise 1.4s ease forwards;
         }
 
         @keyframes rise {
             from {
                 opacity: 0;
-                transform: translateY(30px)
+                transform: translateY(30px);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0)
+                transform: translateY(0);
             }
         }
 
-        /* ============ LETTER ============ */
-        .letter-wrap { position: relative; }
-
-        .letter {
-            padding: 4rem 3.5rem;
-            position: relative;
-        }
-
-        .letter::before {
-            content: '"';
-            font-family: 'Playfair Display', serif;
-            position: absolute;
-            top: 20px;
-            left: 30px;
-            font-size: 6rem;
-            color: rgba(233, 185, 180, 0.15);
-            line-height: 1;
-        }
-
-        .letter-salute {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--accent);
-        }
-
-        .letter p {
-            font-size: 1.05rem;
-            line-height: 1.8;
-            color: var(--text-dark);
-            margin-bottom: 1.5rem;
-        }
-
-        .letter p:last-of-type { margin-bottom: 0; }
-
-        .letter-sign {
-            margin-top: 3rem;
-            text-align: right;
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 1.4rem;
-            color: var(--text-dark);
-        }
-
-        .letter-sign span {
-            display: block;
-            font-family: 'Work Sans', sans-serif;
-            font-style: normal;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 0.4rem;
-        }
-
+        /* ============ ESTADÍSTICAS ============ */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 2rem;
-            text-align: center
+            text-align: center;
         }
 
         .stat-card {
             padding: 2.5rem 1.5rem;
-            transition: transform 0.3s ease
+            transition: transform 0.3s ease;
         }
 
-        .stat-card:hover {
-            transform: translateY(-5px)
+        @media (hover: hover) {
+            .stat-card:hover {
+                transform: translateY(-5px);
+            }
         }
 
         .stat-num {
             font-family: 'Playfair Display', serif;
             font-size: clamp(2.2rem, 5vw, 3rem);
             color: var(--accent);
-            font-weight: 600
+            font-weight: 600;
         }
 
         .stat-label {
             color: var(--text-muted);
             font-size: 0.9rem;
             margin-top: 0.8rem;
-            line-height: 1.5
+            line-height: 1.5;
         }
 
+        /* ============ GALERÍA ============ */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2rem
+            gap: 2rem;
         }
 
         .gallery-item {
-            padding: 1rem 1rem 2.5rem;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer
+            padding: 1rem 1rem 2.25rem;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, background 0.4s ease;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .gallery-item:nth-child(odd) {
-            transform: rotate(-3deg)
+            transform: rotate(-3deg);
         }
 
         .gallery-item:nth-child(even) {
-            transform: rotate(2deg)
+            transform: rotate(2deg);
         }
 
-        .gallery-item:hover {
-            transform: scale(1.08) rotate(0deg) !important;
-            z-index: 10;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
-            background: rgba(255, 255, 255, 0.15)
+        .gallery-item:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
         }
 
-        .ph-frame {
-            aspect-ratio: 1/1;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2)
-        }
-
-        .ph-frame svg {
-            width: 30%;
-            stroke: var(--accent);
-            opacity: 0.5
-        }
-
-        .ph-note {
-            position: absolute;
-            bottom: 10px;
-            font-size: 0.65rem;
-            letter-spacing: 0.05em;
-            color: var(--text-muted)
+        /* Solo aplicar efecto hover en dispositivos con puntero fino */
+        @media (hover: hover) {
+            .gallery-item:hover {
+                transform: scale(1.08) rotate(0deg) !important;
+                z-index: 10;
+                box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+                background: rgba(255, 255, 255, 0.15);
+            }
         }
 
         .gallery-item img {
@@ -350,7 +289,8 @@
             object-fit: cover;
             border-radius: 12px;
             display: block;
-            box-shadow: inset 0 2px 10px rgba(0,0,0,0.2)
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.04);
         }
 
         .gallery-item figcaption {
@@ -358,36 +298,577 @@
             font-style: italic;
             font-size: 1rem;
             text-align: center;
-            margin-top: 1.2rem;
-            color: var(--text-dark)
+            margin-top: 1.1rem;
+            color: var(--text-dark);
         }
 
-        @media(max-width:768px) {
-            .gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1.5rem
+        /* ============ SECCIÓN COMPARTE ============ */
+        .share-section {
+            text-align: center;
+        }
+
+        .share-card {
+            padding: 3.5rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .share-card h2 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-style: italic;
+            color: var(--text-dark);
+        }
+
+        .share-sub {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 440px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            min-height: 48px;
+            padding: 0.95rem 2.25rem;
+            background: var(--accent);
+            color: #0C1526;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(233, 185, 180, 0.35);
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+            touch-action: manipulation;
+        }
+
+        .btn-primary svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        @media (hover: hover) {
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                background: var(--accent-hover);
+                color: #fff;
             }
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
         }
 
         footer {
             text-align: center;
-            padding: 2rem 1.5rem 3rem;
+            padding: 2rem 1.5rem calc(2.5rem + env(safe-area-inset-bottom));
             color: var(--text-muted);
             font-size: 0.8rem;
-            letter-spacing: 0.08em
+            letter-spacing: 0.08em;
         }
 
         .confetti {
             position: fixed;
+            top: -10px;
             z-index: 50;
             pointer-events: none;
-            animation: fall linear forwards
+            animation: fall linear forwards;
         }
 
         @keyframes fall {
             to {
                 transform: translateY(110vh) rotate(720deg);
-                opacity: 0
+                opacity: 0;
+            }
+        }
+
+        /* ============ VISOR LIGHTBOX ============ */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(8, 14, 28, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: calc(0.75rem + env(safe-area-inset-top)) calc(0.75rem + env(safe-area-inset-right)) calc(1rem + env(safe-area-inset-bottom)) calc(0.75rem + env(safe-area-inset-left));
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            touch-action: pan-y;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .lightbox-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .lightbox-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .lightbox-counter {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            padding: 0.5rem 0.75rem;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 999px;
+        }
+
+        .lightbox-btn {
+            min-width: 48px;
+            min-height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(12, 21, 38, 0.65);
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            line-height: 1;
+            transition: background 0.2s ease, transform 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        .lightbox-btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        @media (hover: hover) {
+            .lightbox-btn:hover {
+                background: rgba(233, 185, 180, 0.22);
+            }
+        }
+
+        .lightbox-stage {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 0.5rem 0;
+            touch-action: none;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            user-select: none;
+            -webkit-user-drag: none;
+            transition: transform 0.2s ease;
+            transform-origin: center center;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+        }
+
+        .lightbox-prev {
+            left: 0.35rem;
+        }
+
+        .lightbox-next {
+            right: 0.35rem;
+        }
+
+        .lightbox-caption {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            padding: 0.35rem 1rem 0;
+        }
+
+        /* ============ MODAL COMPARTE (BOTTOM SHEET / MODAL) ============ */
+        .share-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            background: rgba(6, 11, 22, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .share-modal-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .share-modal {
+            width: 100%;
+            max-width: 480px;
+            max-height: 92dvh;
+            background: rgba(16, 27, 51, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px 24px 0 0;
+            padding: 0.75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            overflow-y: auto;
+            transform: translateY(32px);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .share-modal-backdrop.open .share-modal {
+            transform: translateY(0);
+        }
+
+        .sheet-handle {
+            width: 42px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.28);
+            margin: 0 auto 0.15rem;
+            flex-shrink: 0;
+        }
+
+        .share-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .template-switcher {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            padding: 0.25rem;
+        }
+
+        .template-arrow {
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-dark);
+            font-size: 1.35rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+
+        .template-name {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--accent);
+        }
+
+        .share-close-btn {
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-dark);
+            font-size: 1.35rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            touch-action: manipulation;
+        }
+
+        .share-preview-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            padding: 0.65rem;
+        }
+
+        #shareCanvas {
+            aspect-ratio: 9 / 16;
+            height: 40dvh;
+            max-height: 390px;
+            width: auto;
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            display: block;
+        }
+
+        .share-thumbs-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .share-thumbs-row {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .share-thumb-arrow {
+            flex: 0 0 auto;
+            min-width: 40px;
+            min-height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-dark);
+            font-size: 1.35rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        @media (hover: hover) {
+            .share-thumb-arrow:hover {
+                background: rgba(233, 185, 180, 0.22);
+            }
+        }
+
+        .share-thumbs {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            gap: 0.6rem;
+            overflow-x: auto;
+            padding: 0.25rem 0.1rem 0.4rem;
+            scroll-snap-type: x proximity;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .share-thumbs::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .share-thumbs::-webkit-scrollbar-thumb {
+            background: rgba(233, 185, 180, 0.35);
+            border-radius: 999px;
+        }
+
+        .share-thumb-btn {
+            flex: 0 0 auto;
+            width: 56px;
+            height: 56px;
+            padding: 0;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            overflow: hidden;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06);
+            scroll-snap-align: start;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .share-thumb-btn.active {
+            border-color: var(--accent);
+            transform: scale(1.04);
+        }
+
+        .share-thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .btn-create-post {
+            width: 100%;
+            min-height: 50px;
+            border: none;
+            border-radius: 16px;
+            background: var(--accent);
+            color: #0C1526;
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--accent-hover);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+            margin-bottom: 4px;
+            touch-action: manipulation;
+        }
+
+        .btn-create-post:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--accent-hover);
+        }
+
+        .btn-create-post:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .share-error {
+            color: #ff8a8a;
+            font-size: 0.85rem;
+            text-align: center;
+            min-height: 1.1em;
+        }
+
+        /* Escritorio: modal centrado */
+        @media (min-width: 768px) {
+            .share-modal-backdrop {
+                align-items: center;
+                padding: 1.5rem;
+            }
+
+            .share-modal {
+                border-radius: 24px;
+                padding: 1.5rem;
+                max-width: 440px;
+            }
+
+            .sheet-handle {
+                display: none;
+            }
+        }
+
+        /* ============ OPTIMIZACIONES MÓVIL ============ */
+        @media (max-width: 768px) {
+            .glass {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                border-radius: 20px;
+            }
+
+            section {
+                padding: 3.5rem 1rem;
+            }
+
+            .section-head {
+                margin-bottom: 2.25rem;
+            }
+
+            .celebration-hero {
+                min-height: 55svh;
+                padding: 2.5rem 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.9rem;
+            }
+
+            .stat-card {
+                padding: 1.5rem 0.9rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.9rem;
+            }
+
+            .gallery-item {
+                padding: 0.6rem 0.6rem 1.25rem;
+                border-radius: 16px;
+            }
+
+            .gallery-item:nth-child(odd) {
+                transform: rotate(-1.5deg);
+            }
+
+            .gallery-item:nth-child(even) {
+                transform: rotate(1.2deg);
+            }
+
+            .gallery-item img {
+                border-radius: 10px;
+            }
+
+            .gallery-item figcaption {
+                font-size: 0.9rem;
+                margin-top: 0.75rem;
+            }
+
+            .share-card {
+                padding: 2.25rem 1.25rem;
+            }
+
+            .lightbox-nav {
+                min-width: 44px;
+                min-height: 44px;
+                width: 44px;
+                height: 44px;
+                background: rgba(12, 21, 38, 0.52);
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Respetar preferencia de movimiento reducido */
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                animation: none;
+            }
+
+            .floating-heart,
+            .confetti {
+                display: none !important;
+            }
+
+            .reveal {
+                transition: none;
+                opacity: 1;
+                transform: none;
             }
         }
     </style>
@@ -448,99 +929,782 @@
             <h2>Momentos inolvidables</h2>
             <p style="color: var(--text-muted); font-size: 1rem; margin-top: 0.75rem; font-style: italic;">Estos son algunos de los muchos momentos juntos. Faltan muchos más por venir y serán agregados aquí.</p>
         </div>
-        <div class="gallery-grid">
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/07-02-26.jpeg" alt="07 de febrero de 2026" loading="lazy">
-                <figcaption>07 / 02 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/04-04-26.jpeg" alt="04 de abril de 2026" loading="lazy" style="object-fit: contain; background: rgba(255,255,255,0.05);">
-                <figcaption>04 / 04 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/08-04-26.jpeg" alt="08 de abril de 2026" loading="lazy">
-                <figcaption>08 / 04 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/13-04-26.jpeg" alt="13 de abril de 2026" loading="lazy">
-                <figcaption>13 / 04 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/16-04-26.jpeg" alt="16 de abril de 2026" loading="lazy">
-                <figcaption>16 / 04 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/21-04-26.jpeg" alt="21 de abril de 2026" loading="lazy">
-                <figcaption>21 / 04 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/12-05-26.jpeg" alt="12 de mayo de 2026" loading="lazy">
-                <figcaption>12 / 05 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/31-05-26.jpeg" alt="31 de mayo de 2026" loading="lazy">
-                <figcaption>31 / 05 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/02-06-26.jpeg" alt="02 de junio de 2026" loading="lazy">
-                <figcaption>02 / 06 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/03-06-26.jpeg" alt="03 de junio de 2026" loading="lazy">
-                <figcaption>03 / 06 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/06-06-26.jpeg" alt="06 de junio de 2026" loading="lazy">
-                <figcaption>06 / 06 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/22-06-26.jpeg" alt="22 de junio de 2026" loading="lazy">
-                <figcaption>22 / 06 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/20-07-26.jpeg" alt="20 de julio de 2026" loading="lazy">
-                <figcaption>20 / 07 / 2026</figcaption>
-            </figure>
-            <figure class="gallery-item glass reveal">
-                <img src="imagenes/29-07-26.jpeg" alt="29 de julio de 2026" loading="lazy">
-                <figcaption>29 / 07 / 2026</figcaption>
-            </figure>
+        <!-- La galería se genera dinámicamente desde el arreglo `fotos` en JavaScript -->
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Sección Comparte -->
+    <section class="share-section" id="comparte">
+        <div class="share-card glass reveal">
+            <h2>Comparte</h2>
+            <p class="share-sub">Descarga la imagen de este momento y comparte</p>
+            <button type="button" class="btn-primary" id="btnOpenShare">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span>Crear publicación</span>
+            </button>
         </div>
     </section>
 
     <footer></footer>
 
+    <!-- Visor Lightbox accesible -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos" hidden>
+        <div class="lightbox-top">
+            <span class="lightbox-counter" id="lightboxCounter" aria-live="polite">1 / 21</span>
+            <div class="lightbox-actions">
+                <a class="lightbox-btn" id="lightboxDownload" href="" download aria-label="Descargar foto"
+                    title="Descargar foto">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </a>
+                <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="Cerrar visor">&times;</button>
+            </div>
+        </div>
+        <div class="lightbox-stage" id="lightboxStage">
+            <button type="button" class="lightbox-btn lightbox-nav lightbox-prev" id="lightboxPrev"
+                aria-label="Foto anterior">&#8249;</button>
+            <img class="lightbox-img" id="lightboxImg" src="" alt="">
+            <button type="button" class="lightbox-btn lightbox-nav lightbox-next" id="lightboxNext"
+                aria-label="Foto siguiente">&#8250;</button>
+        </div>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <!-- Modal Comparte (Bottom-sheet en móvil, modal centrado en escritorio) -->
+    <div class="share-modal-backdrop" id="shareModalBackdrop" role="dialog" aria-modal="true"
+        aria-label="Crear publicación para compartir" hidden>
+        <div class="share-modal" id="shareModal">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="share-modal-header">
+                <div class="template-switcher">
+                    <button type="button" class="template-arrow" id="tplPrev" aria-label="Plantilla anterior">&#8249;</button>
+                    <span class="template-name" id="tplName">Polaroid</span>
+                    <button type="button" class="template-arrow" id="tplNext" aria-label="Siguiente plantilla">&#8250;</button>
+                </div>
+                <button type="button" class="share-close-btn" id="shareCloseBtn" aria-label="Cerrar creador de publicación">&times;</button>
+            </div>
+
+            <div class="share-preview-wrap">
+                <canvas id="shareCanvas" width="1080" height="1920" aria-label="Vista previa de la imagen para compartir"></canvas>
+            </div>
+
+            <span class="share-thumbs-label">Fotos</span>
+            <div class="share-thumbs-row">
+                <button type="button" class="share-thumb-arrow" id="thumbPrev" aria-label="Foto anterior">&#8249;</button>
+                <div class="share-thumbs" id="shareThumbs" role="listbox" aria-label="Elegir foto para la publicación"></div>
+                <button type="button" class="share-thumb-arrow" id="thumbNext" aria-label="Siguiente foto">&#8250;</button>
+            </div>
+
+            <button type="button" class="btn-create-post" id="btnCreatePost">Crear post</button>
+            <p class="share-error" id="shareError" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
     <script>
+        // ============================================================
+        // 1. CORAZONES FLOTANTES Y CONFETI
+        // ============================================================
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const esMovil = window.innerWidth < 768;
+
         const bg = document.getElementById('floatingBg');
         const heartSVG = '<svg viewBox="0 0 32 29" fill="rgba(255,255,255,0.12)"><path d="M16 28.5 C16 28.5 1.5 19.8 1.5 9.8 C1.5 4.9 5.4 1 10.2 1 C13 1 15 2.4 16 4.3 C17 2.4 19 1 21.8 1 C26.6 1 30.5 4.9 30.5 9.8 C30.5 19.8 16 28.5 16 28.5Z"/></svg>';
-        for (let i = 0; i < 22; i++) {
+        const cantidadCorazones = prefersReducedMotion ? 0 : (esMovil ? 10 : 22);
+
+        for (let i = 0; i < cantidadCorazones; i++) {
             const h = document.createElement('div');
-            h.className = 'floating-heart'; h.innerHTML = heartSVG;
+            h.className = 'floating-heart';
+            h.innerHTML = heartSVG;
             const size = Math.random() * 25 + 15;
             const dur = Math.random() * 15 + 15;
             h.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (Math.random() * 100) + 'vw;animation-duration:' + dur + 's;animation-delay:-' + (Math.random() * dur) + 's';
             bg.appendChild(h);
         }
 
-        // Confetti on load
-        const colors = ['#E9B9B4', '#B5697A', '#FBF6EE', '#0C1526'];
-        for (let i = 0; i < 150; i++) {
-            const c = document.createElement('div');
-            c.className = 'confetti';
-            if (Math.random() > 0.5) c.style.borderRadius = '50%';
-            const size = Math.random() * 8 + 6;
-            c.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (Math.random() * 100) + 'vw;background:' + colors[Math.floor(Math.random() * colors.length)] + ';animation-duration:' + (2 + Math.random() * 3) + 's;opacity:' + (Math.random() + 0.5);
-            document.body.appendChild(c);
-            setTimeout(() => c.remove(), 6000);
+        // Confeti inicial al cargar
+        if (!prefersReducedMotion) {
+            const colors = ['#E9B9B4', '#B5697A', '#FBF6EE', '#0C1526'];
+            const cantidadConfeti = esMovil ? 75 : 150;
+            for (let i = 0; i < cantidadConfeti; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                if (Math.random() > 0.5) c.style.borderRadius = '50%';
+                const size = Math.random() * 8 + 6;
+                c.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (Math.random() * 100) + 'vw;background:' + colors[Math.floor(Math.random() * colors.length)] + ';animation-duration:' + (2 + Math.random() * 3) + 's;opacity:' + (Math.random() + 0.5);
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 6000);
+            }
         }
 
-        // Reveal on scroll
+        // ============================================================
+        // 2. ARREGLO DE FOTOS Y GENERACIÓN DE GALERÍA CRONOLÓGICA
+        // ============================================================
+        const MESES_ES = [
+            'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+            'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+        ];
+
+        // Para agregar una foto nueva en el futuro, solo añade una línea con { src, fecha } en formato DD-MM-AA o DD-MM-AAAA.
+        // La galería se ordena cronológicamente de forma automática.
+        const fotos = [
+            { src: 'imagenes/07-02-26.jpeg', fecha: '07-02-26' },
+            { src: 'imagenes/04-04-26.jpeg', fecha: '04-04-26', fit: 'contain' },
+            { src: 'imagenes/08-04-26.jpeg', fecha: '08-04-26' },
+            { src: 'imagenes/13-04-26.jpeg', fecha: '13-04-26' },
+            { src: 'imagenes/16-04-26.jpeg', fecha: '16-04-26' },
+            { src: 'imagenes/21-04-26.jpeg', fecha: '21-04-26' },
+            { src: 'imagenes/12-05-26.jpeg', fecha: '12-05-26' },
+            { src: 'imagenes/31-05-26.jpeg', fecha: '31-05-26' },
+            { src: 'imagenes/02-06-26.jpeg', fecha: '02-06-26' },
+            { src: 'imagenes/03-06-26.jpeg', fecha: '03-06-26' },
+            { src: 'imagenes/06-06-26.jpeg', fecha: '06-06-26' },
+            { src: 'imagenes/15-12-2026.jpeg', fecha: '15-12-2026' },
+            { src: 'imagenes/22-06-26.jpeg', fecha: '22-06-26' },
+            { src: 'imagenes/20-07-26.jpeg', fecha: '20-07-26' },
+            { src: 'imagenes/29-07-26.jpeg', fecha: '29-07-26' },
+            { src: 'imagenes/24-08-26.jpeg', fecha: '24-08-26' },
+            { src: 'imagenes/21-09-26.jpeg', fecha: '21-09-26' },
+            { src: 'imagenes/12-10-26.jpeg', fecha: '12-10-26' },
+            { src: 'imagenes/20-10-26.jpeg', fecha: '20-10-26' },
+            { src: 'imagenes/3-11-2026.jpeg', fecha: '3-11-2026' },
+            { src: 'imagenes/13-12-2026.jpeg', fecha: '13-12-2026' }
+        ];
+
+        function parsearFecha(fechaStr) {
+            const partes = fechaStr.split('-').map(Number);
+            const dia = partes[0];
+            const mes = partes[1];
+            const anio = partes[2] < 100 ? 2000 + partes[2] : partes[2];
+            return {
+                dia,
+                mes,
+                anio,
+                timestamp: new Date(anio, mes - 1, dia).getTime()
+            };
+        }
+
+        function formatearLeyenda(foto) {
+            if (foto.leyenda) return foto.leyenda;
+            const { dia, mes, anio } = parsearFecha(foto.fecha);
+            const dd = String(dia).padStart(2, '0');
+            const mm = String(mes).padStart(2, '0');
+            return `${dd} / ${mm} / ${anio}`;
+        }
+
+        function formatearAlt(foto) {
+            if (foto.alt) return foto.alt;
+            const { dia, mes, anio } = parsearFecha(foto.fecha);
+            const dd = String(dia).padStart(2, '0');
+            return `${dd} de ${MESES_ES[mes - 1]} de ${anio}`;
+        }
+
+        // Ordenar cronológicamente (de más antigua a más reciente)
+        fotos.sort((a, b) => parsearFecha(a.fecha).timestamp - parsearFecha(b.fecha).timestamp);
+
+        const galleryGrid = document.getElementById('galleryGrid');
+        fotos.forEach((foto, indice) => {
+            const leyenda = formatearLeyenda(foto);
+            const alt = formatearAlt(foto);
+
+            const figure = document.createElement('figure');
+            figure.className = 'gallery-item glass reveal';
+            figure.tabIndex = 0;
+            figure.setAttribute('role', 'button');
+            figure.setAttribute('aria-label', `Ver foto del ${alt}`);
+
+            const img = document.createElement('img');
+            img.src = foto.src;
+            img.alt = alt;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            if (foto.fit === 'contain') {
+                img.style.objectFit = 'contain';
+                img.style.background = 'rgba(255,255,255,0.05)';
+            }
+
+            const figcaption = document.createElement('figcaption');
+            figcaption.textContent = leyenda;
+
+            figure.appendChild(img);
+            figure.appendChild(figcaption);
+
+            figure.addEventListener('click', () => abrirLightbox(indice, figure));
+            figure.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    abrirLightbox(indice, figure);
+                }
+            });
+
+            galleryGrid.appendChild(figure);
+        });
+
+        // Observador de aparición al hacer scroll
         const io = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in');
+                    io.unobserve(e.target);
+                }
+            });
         }, { threshold: 0.1 });
+
         document.querySelectorAll('.reveal').forEach((el, i) => {
-            el.style.transitionDelay = (i % 5) * 0.1 + 's';
+            el.style.transitionDelay = (i % 5) * 0.08 + 's';
             io.observe(el);
+        });
+
+        // ============================================================
+        // 3. VISOR LIGHTBOX ACCESIBLE CON SWIPE Y ZOOM
+        // ============================================================
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxDownload = document.getElementById('lightboxDownload');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const lightboxStage = document.getElementById('lightboxStage');
+
+        let indiceActual = 0;
+        let ultimoElementoFoco = null;
+        let escalaZoom = 1;
+        let ultimoTap = 0;
+
+        function precargarImagen(indice) {
+            const normalizado = (indice + fotos.length) % fotos.length;
+            const precarga = new Image();
+            precarga.src = fotos[normalizado].src;
+        }
+
+        function resetearZoom() {
+            escalaZoom = 1;
+            lightboxImg.style.transform = 'scale(1)';
+        }
+
+        function actualizarLightbox() {
+            const foto = fotos[indiceActual];
+            resetearZoom();
+            lightboxImg.src = foto.src;
+            lightboxImg.alt = formatearAlt(foto);
+            lightboxCaption.textContent = formatearLeyenda(foto);
+            lightboxCounter.textContent = `${indiceActual + 1} / ${fotos.length}`;
+
+            // Configurar enlace de descarga con nombre legible según la fecha
+            lightboxDownload.href = foto.src;
+            const nombreDescarga = (foto.leyenda || foto.fecha).replace(/[^a-zA-Z0-9-]+/g, '-').replace(/^-|-$/g, '');
+            lightboxDownload.download = `alejandro-y-alejandra-${nombreDescarga}.jpeg`;
+
+            // Precargar foto anterior y siguiente
+            precargarImagen(indiceActual - 1);
+            precargarImagen(indiceActual + 1);
+        }
+
+        function abrirLightbox(indice, elementoOrigen) {
+            indiceActual = indice;
+            ultimoElementoFoco = elementoOrigen || document.activeElement;
+            actualizarLightbox();
+            lightbox.hidden = false;
+            requestAnimationFrame(() => lightbox.classList.add('open'));
+            document.body.style.overflow = 'hidden';
+            lightboxClose.focus();
+        }
+
+        function cerrarLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                lightbox.hidden = true;
+                resetearZoom();
+                if (ultimoElementoFoco && typeof ultimoElementoFoco.focus === 'function') {
+                    ultimoElementoFoco.focus();
+                }
+            }, 220);
+        }
+
+        function cambiarFoto(delta) {
+            indiceActual = (indiceActual + delta + fotos.length) % fotos.length;
+            actualizarLightbox();
+        }
+
+        lightboxClose.addEventListener('click', cerrarLightbox);
+        lightboxPrev.addEventListener('click', () => cambiarFoto(-1));
+        lightboxNext.addEventListener('click', () => cambiarFoto(1));
+
+        // Cerrar al tocar el fondo fuera de la imagen
+        lightboxStage.addEventListener('click', (e) => {
+            if (e.target === lightboxStage && escalaZoom === 1) {
+                cerrarLightbox();
+            }
+        });
+
+        // Doble clic / doble toque para zoom
+        lightboxImg.addEventListener('dblclick', () => {
+            escalaZoom = escalaZoom > 1 ? 1 : 2.2;
+            lightboxImg.style.transform = `scale(${escalaZoom})`;
+        });
+
+        // Gestos táctiles: swipe izquierda/derecha y pinch-to-zoom básico
+        let toqueInicioX = 0;
+        let toqueInicioY = 0;
+        let distanciaPinchInicial = 0;
+        let escalaPinchInicial = 1;
+
+        function obtenerDistanciaPinch(touches) {
+            const dx = touches[0].clientX - touches[1].clientX;
+            const dy = touches[0].clientY - touches[1].clientY;
+            return Math.hypot(dx, dy);
+        }
+
+        lightboxStage.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 2) {
+                distanciaPinchInicial = obtenerDistanciaPinch(e.touches);
+                escalaPinchInicial = escalaZoom;
+            } else if (e.touches.length === 1) {
+                toqueInicioX = e.touches[0].clientX;
+                toqueInicioY = e.touches[0].clientY;
+
+                const ahora = Date.now();
+                if (ahora - ultimoTap < 280 && e.target === lightboxImg) {
+                    escalaZoom = escalaZoom > 1 ? 1 : 2.2;
+                    lightboxImg.style.transform = `scale(${escalaZoom})`;
+                }
+                ultimoTap = ahora;
+            }
+        }, { passive: true });
+
+        lightboxStage.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 2 && distanciaPinchInicial > 0) {
+                const nuevaDistancia = obtenerDistanciaPinch(e.touches);
+                escalaZoom = Math.min(3, Math.max(1, escalaPinchInicial * (nuevaDistancia / distanciaPinchInicial)));
+                lightboxImg.style.transform = `scale(${escalaZoom})`;
+            }
+        }, { passive: true });
+
+        lightboxStage.addEventListener('touchend', (e) => {
+            if (e.touches.length === 0 && distanciaPinchInicial > 0) {
+                distanciaPinchInicial = 0;
+                return;
+            }
+            if (e.changedTouches.length === 1 && escalaZoom <= 1.05) {
+                const dx = e.changedTouches[0].clientX - toqueInicioX;
+                const dy = e.changedTouches[0].clientY - toqueInicioY;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                    cambiarFoto(dx < 0 ? 1 : -1);
+                }
+            }
+        }, { passive: true });
+
+        // Teclado y trampa de foco en el lightbox
+        lightbox.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                cerrarLightbox();
+            } else if (e.key === 'ArrowLeft') {
+                cambiarFoto(-1);
+            } else if (e.key === 'ArrowRight') {
+                cambiarFoto(1);
+            } else if (e.key === 'Tab') {
+                const enfocables = Array.from(lightbox.querySelectorAll('button, a[href]')).filter(el => el.offsetParent !== null);
+                if (enfocables.length === 0) return;
+                const primero = enfocables[0];
+                const ultimo = enfocables[enfocables.length - 1];
+                if (e.shiftKey && document.activeElement === primero) {
+                    e.preventDefault();
+                    ultimo.focus();
+                } else if (!e.shiftKey && document.activeElement === ultimo) {
+                    e.preventDefault();
+                    primero.focus();
+                }
+            }
+        });
+
+        // ============================================================
+        // 4. SECCIÓN "COMPARTE" Y GENERADOR CANVAS 1080×1920
+        // ============================================================
+        const btnOpenShare = document.getElementById('btnOpenShare');
+        const shareModalBackdrop = document.getElementById('shareModalBackdrop');
+        const shareModal = document.getElementById('shareModal');
+        const shareCloseBtn = document.getElementById('shareCloseBtn');
+        const tplPrev = document.getElementById('tplPrev');
+        const tplNext = document.getElementById('tplNext');
+        const tplName = document.getElementById('tplName');
+        const shareCanvas = document.getElementById('shareCanvas');
+        const ctx = shareCanvas.getContext('2d');
+        const shareThumbs = document.getElementById('shareThumbs');
+        const thumbPrev = document.getElementById('thumbPrev');
+        const thumbNext = document.getElementById('thumbNext');
+        const btnCreatePost = document.getElementById('btnCreatePost');
+        const shareError = document.getElementById('shareError');
+
+        const PLANTILLAS = ['Polaroid', 'Clásica'];
+        const FECHA_INICIO = new Date(2026, 7, 24); // 24-08-2026
+        let plantillaIdx = 0;
+        let fotoCompartirIdx = fotos.length - 1;
+        let focoAntesModal = null;
+        let intervaloActualizacion = null;
+        const cacheImagenes = new Map();
+
+        function calcularTiempoJuntos(inicio, ahora) {
+            const fechaBase = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate());
+            const fechaHoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+
+            if (fechaHoy < fechaBase) {
+                return { anos: 0, meses: 0, dias: 0 };
+            }
+
+            let anos = fechaHoy.getFullYear() - fechaBase.getFullYear();
+            let meses = fechaHoy.getMonth() - fechaBase.getMonth();
+            let dias = fechaHoy.getDate() - fechaBase.getDate();
+
+            if (dias < 0) {
+                meses -= 1;
+                const diasMesAnterior = new Date(fechaHoy.getFullYear(), fechaHoy.getMonth(), 0).getDate();
+                dias += diasMesAnterior;
+            }
+
+            if (meses < 0) {
+                anos -= 1;
+                meses += 12;
+            }
+
+            return { anos, meses, dias };
+        }
+
+        function cargarImagenCanvas(src) {
+            if (cacheImagenes.has(src)) {
+                return Promise.resolve(cacheImagenes.get(src));
+            }
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => {
+                    cacheImagenes.set(src, img);
+                    resolve(img);
+                };
+                img.onerror = () => reject(new Error('No se pudo cargar la foto seleccionada.'));
+                img.src = src;
+            });
+        }
+
+        // Dibuja una imagen cubriendo el rectángulo destino (similar a object-fit: cover)
+        function dibujarImagenCover(contexto, img, x, y, w, h) {
+            const ratioImg = img.width / img.height;
+            const ratioCaja = w / h;
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+
+            if (ratioImg > ratioCaja) {
+                sw = img.height * ratioCaja;
+                sx = (img.width - sw) / 2;
+            } else {
+                sh = img.width / ratioCaja;
+                sy = (img.height - sh) / 2;
+            }
+            contexto.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        }
+
+        function dibujarContador(contexto, tiempo, centroX, yTop) {
+            const columnas = [];
+            if (tiempo.anos > 0) {
+                columnas.push({ valor: tiempo.anos, etiqueta: tiempo.anos === 1 ? 'Año' : 'Años' });
+            }
+            columnas.push({ valor: tiempo.meses, etiqueta: tiempo.meses === 1 ? 'Mes' : 'Meses' });
+            columnas.push({ valor: tiempo.dias, etiqueta: tiempo.dias === 1 ? 'Día' : 'Días' });
+
+            contexto.textAlign = 'center';
+            contexto.fillStyle = '#97A8CB';
+            contexto.font = '600 28px "Work Sans", sans-serif';
+            contexto.fillText('JUNTOS DESDE HACE', centroX, yTop);
+
+            const anchoCol = columnas.length === 3 ? 250 : 300;
+            const inicioX = centroX - ((columnas.length - 1) * anchoCol) / 2;
+            const yNum = yTop + 125;
+            const yEtiqueta = yNum + 54;
+
+            columnas.forEach((col, i) => {
+                const cx = inicioX + i * anchoCol;
+
+                contexto.fillStyle = '#E9B9B4';
+                contexto.font = '600 108px "Playfair Display", serif';
+                contexto.fillText(String(col.valor), cx, yNum);
+
+                contexto.fillStyle = '#FBF6EE';
+                contexto.font = '400 32px "Work Sans", sans-serif';
+                contexto.fillText(col.etiqueta, cx, yEtiqueta);
+
+                if (i < columnas.length - 1) {
+                    const sepX = cx + anchoCol / 2;
+                    contexto.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                    contexto.lineWidth = 2;
+                    contexto.beginPath();
+                    contexto.moveTo(sepX, yNum - 82);
+                    contexto.lineTo(sepX, yEtiqueta + 8);
+                    contexto.stroke();
+                }
+            });
+        }
+
+        function dibujarPie(contexto, W, H) {
+            contexto.textAlign = 'center';
+            contexto.fillStyle = 'rgba(251, 246, 238, 0.78)';
+            contexto.font = '500 30px "Work Sans", sans-serif';
+            contexto.fillText('♥ Siempre juntos', W / 2, H - 84);
+        }
+
+        async function renderizarCanvas() {
+            const W = 1080;
+            const H = 1920;
+            shareError.textContent = '';
+
+            try {
+                await document.fonts.ready;
+                const foto = fotos[fotoCompartirIdx];
+                const img = await cargarImagenCanvas(foto.src);
+                // Si la foto es anterior al 24-08-2026 se calcula desde su fecha; si es igual o posterior, desde el 24-08-2026
+                const fechaFoto = parsearFecha(foto.fecha);
+                const fechaInicioFoto = new Date(fechaFoto.anio, fechaFoto.mes - 1, fechaFoto.dia);
+                const fechaBase = fechaInicioFoto < FECHA_INICIO ? fechaInicioFoto : FECHA_INICIO;
+                const tiempo = calcularTiempoJuntos(fechaBase, new Date());
+                const plantilla = PLANTILLAS[plantillaIdx];
+
+                ctx.clearRect(0, 0, W, H);
+
+                if (plantilla === 'Clásica') {
+                    // Foto a pantalla completa con degradado oscuro abajo
+                    dibujarImagenCover(ctx, img, 0, 0, W, H);
+
+                    const gradTop = ctx.createLinearGradient(0, 0, 0, 420);
+                    gradTop.addColorStop(0, 'rgba(12, 21, 38, 0.55)');
+                    gradTop.addColorStop(1, 'rgba(12, 21, 38, 0)');
+                    ctx.fillStyle = gradTop;
+                    ctx.fillRect(0, 0, W, 420);
+
+                    const gradBottom = ctx.createLinearGradient(0, H * 0.45, 0, H);
+                    gradBottom.addColorStop(0, 'rgba(12, 21, 38, 0)');
+                    gradBottom.addColorStop(0.55, 'rgba(12, 21, 38, 0.82)');
+                    gradBottom.addColorStop(1, 'rgba(12, 21, 38, 0.96)');
+                    ctx.fillStyle = gradBottom;
+                    ctx.fillRect(0, H * 0.45, W, H * 0.55);
+
+                    dibujarContador(ctx, tiempo, W / 2, 1340);
+                    dibujarPie(ctx, W, H);
+                    return;
+                }
+
+                // Fondo azul noche con resplandor rosado suave (Polaroid)
+                const fondoGrad = ctx.createLinearGradient(0, 0, W, H);
+                fondoGrad.addColorStop(0, '#0C1526');
+                fondoGrad.addColorStop(0.5, '#182548');
+                fondoGrad.addColorStop(1, '#0C1526');
+                ctx.fillStyle = fondoGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                const resplandor = ctx.createRadialGradient(W / 2, 620, 60, W / 2, 620, 560);
+                resplandor.addColorStop(0, 'rgba(233, 185, 180, 0.34)');
+                resplandor.addColorStop(1, 'rgba(233, 185, 180, 0)');
+                ctx.fillStyle = resplandor;
+                ctx.fillRect(0, 0, W, H);
+
+                // Polaroid trasera decorativa asomando
+                ctx.save();
+                ctx.translate(W / 2 + 45, 570);
+                ctx.rotate(0.11);
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
+                ctx.shadowBlur = 35;
+                ctx.shadowOffsetY = 18;
+                ctx.fillStyle = 'rgba(251, 246, 238, 0.86)';
+                ctx.fillRect(-330, -395, 660, 790);
+                ctx.restore();
+
+                // Polaroid principal inclinada
+                ctx.save();
+                ctx.translate(W / 2 - 10, 560);
+                ctx.rotate(-0.05);
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+                ctx.shadowBlur = 45;
+                ctx.shadowOffsetY = 22;
+                ctx.fillStyle = '#FBF6EE';
+                ctx.fillRect(-340, -405, 680, 810);
+
+                ctx.shadowColor = 'transparent';
+                dibujarImagenCover(ctx, img, -305, -370, 610, 610);
+                ctx.restore();
+
+                dibujarContador(ctx, tiempo, W / 2, 1225);
+                dibujarPie(ctx, W, H);
+            } catch (err) {
+                shareError.textContent = 'No pudimos generar la vista previa. Intenta con otra foto.';
+            }
+        }
+
+        // Construir tira horizontal de miniaturas
+        function construirMiniaturas() {
+            shareThumbs.innerHTML = '';
+            fotos.forEach((foto, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'share-thumb-btn' + (idx === fotoCompartirIdx ? ' active' : '');
+                btn.setAttribute('role', 'option');
+                btn.setAttribute('aria-selected', idx === fotoCompartirIdx ? 'true' : 'false');
+                btn.setAttribute('aria-label', `Usar foto del ${formatearAlt(foto)}`);
+
+                const img = document.createElement('img');
+                img.src = foto.src;
+                img.alt = '';
+                img.loading = 'lazy';
+                img.decoding = 'async';
+
+                btn.appendChild(img);
+                btn.addEventListener('click', () => {
+                    fotoCompartirIdx = idx;
+                    actualizarMiniaturaActiva();
+                    renderizarCanvas();
+                });
+                shareThumbs.appendChild(btn);
+            });
+        }
+
+        function actualizarMiniaturaActiva() {
+            const botones = shareThumbs.querySelectorAll('.share-thumb-btn');
+            botones.forEach((b, idx) => {
+                const activo = idx === fotoCompartirIdx;
+                b.classList.toggle('active', activo);
+                b.setAttribute('aria-selected', activo ? 'true' : 'false');
+                if (activo) {
+                    b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
+        }
+
+        function cambiarFotoCompartir(delta) {
+            fotoCompartirIdx = (fotoCompartirIdx + delta + fotos.length) % fotos.length;
+            actualizarMiniaturaActiva();
+            renderizarCanvas();
+        }
+
+        thumbPrev.addEventListener('click', () => cambiarFotoCompartir(-1));
+        thumbNext.addEventListener('click', () => cambiarFotoCompartir(1));
+
+        function abrirModalComparte() {
+            focoAntesModal = document.activeElement;
+            tplName.textContent = PLANTILLAS[plantillaIdx];
+            construirMiniaturas();
+            shareModalBackdrop.hidden = false;
+            requestAnimationFrame(() => shareModalBackdrop.classList.add('open'));
+            document.body.style.overflow = 'hidden';
+            renderizarCanvas();
+            // Actualizar automáticamente el contador si cambia el día mientras está abierto
+            clearInterval(intervaloActualizacion);
+            intervaloActualizacion = setInterval(renderizarCanvas, 60000);
+            shareCloseBtn.focus();
+        }
+
+        function cerrarModalComparte() {
+            clearInterval(intervaloActualizacion);
+            intervaloActualizacion = null;
+            shareModalBackdrop.classList.remove('open');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                shareModalBackdrop.hidden = true;
+                if (focoAntesModal && typeof focoAntesModal.focus === 'function') {
+                    focoAntesModal.focus();
+                }
+            }, 220);
+        }
+
+        function cambiarPlantilla(delta) {
+            plantillaIdx = (plantillaIdx + delta + PLANTILLAS.length) % PLANTILLAS.length;
+            tplName.textContent = PLANTILLAS[plantillaIdx];
+            renderizarCanvas();
+        }
+
+        btnOpenShare.addEventListener('click', abrirModalComparte);
+        shareCloseBtn.addEventListener('click', cerrarModalComparte);
+        tplPrev.addEventListener('click', () => cambiarPlantilla(-1));
+        tplNext.addEventListener('click', () => cambiarPlantilla(1));
+
+        shareModalBackdrop.addEventListener('click', (e) => {
+            if (e.target === shareModalBackdrop) {
+                cerrarModalComparte();
+            }
+        });
+
+        shareModalBackdrop.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                cerrarModalComparte();
+            } else if (e.key === 'Tab') {
+                const enfocables = Array.from(shareModal.querySelectorAll('button')).filter(el => !el.disabled);
+                if (enfocables.length === 0) return;
+                const primero = enfocables[0];
+                const ultimo = enfocables[enfocables.length - 1];
+                if (e.shiftKey && document.activeElement === primero) {
+                    e.preventDefault();
+                    ultimo.focus();
+                } else if (!e.shiftKey && document.activeElement === ultimo) {
+                    e.preventDefault();
+                    primero.focus();
+                }
+            }
+        });
+
+        function descargarPNG(blob) {
+            const url = URL.createObjectURL(blob);
+            const enlace = document.createElement('a');
+            enlace.href = url;
+            enlace.download = 'siempre-juntos.png';
+            document.body.appendChild(enlace);
+            enlace.click();
+            enlace.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        btnCreatePost.addEventListener('click', async () => {
+            shareError.textContent = '';
+            btnCreatePost.disabled = true;
+            const textoOriginal = btnCreatePost.textContent;
+            btnCreatePost.textContent = 'Creando...';
+
+            try {
+                await renderizarCanvas();
+                const blob = await new Promise((resolve, reject) => {
+                    shareCanvas.toBlob((b) => {
+                        if (b) resolve(b);
+                        else reject(new Error('No se pudo exportar la imagen.'));
+                    }, 'image/png');
+                });
+
+                const archivo = new File([blob], 'siempre-juntos.png', { type: 'image/png' });
+                const esPantallaMovil = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+
+                if (esPantallaMovil && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+                    try {
+                        await navigator.share({
+                            files: [archivo],
+                            title: 'Siempre juntos'
+                        });
+                    } catch (errCompartir) {
+                        // Si el usuario cancela el menú nativo no es un error; si falla, descargamos el PNG
+                        if (errCompartir.name !== 'AbortError') {
+                            descargarPNG(blob);
+                        }
+                    }
+                } else {
+                    descargarPNG(blob);
+                }
+            } catch (err) {
+                shareError.textContent = 'Ocurrió un problema al crear la imagen. Inténtalo de nuevo.';
+            } finally {
+                btnCreatePost.disabled = false;
+                btnCreatePost.textContent = textoOriginal;
+            }
         });
     </script>
 </body>

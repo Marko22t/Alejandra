@@ -3,7 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0C1526">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C1526'/%3E%3Cpath d='M16 26.5C16 26.5 5 19.3 5 11.4C5 7.4 8.2 4.2 12.1 4.2C14.3 4.2 16 5.4 16 6.9C16 5.4 17.7 4.2 19.9 4.2C23.8 4.2 27 7.4 27 11.4C27 19.3 16 26.5 16 26.5Z' fill='%23E9B9B4'/%3E%3C/svg%3E">
     <title>Para Alejandra</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +31,7 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
         body {
@@ -39,7 +43,8 @@
             font-weight: 400;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
+            min-height: 100svh;
+            min-height: 100dvh;
         }
 
         @keyframes gradientBG {
@@ -93,8 +98,8 @@
             position: fixed;
             top: 0;
             left: 0;
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100dvh;
             pointer-events: none;
             z-index: -1;
             overflow: hidden;
@@ -159,11 +164,11 @@
 
         /* ============ PHASE 1: LOGIN ============ */
         .login-section {
-            min-height: 100svh;
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1.5rem;
+            padding: 1.5rem 1rem;
         }
 
         .login-card {
@@ -187,14 +192,15 @@
 
         .login-card input {
             width: 100%;
-            padding: 1rem;
+            min-height: 48px;
+            padding: 0.9rem 1.2rem;
             margin-bottom: 1.5rem;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 50px;
             color: var(--text-dark);
             font-family: 'Work Sans', sans-serif;
-            font-size: 1rem;
+            font-size: 16px;
             text-align: center;
             outline: none;
             transition: border 0.3s;
@@ -208,7 +214,8 @@
             background: var(--accent);
             color: #0C1526;
             border: none;
-            padding: 1rem 3rem;
+            min-height: 48px;
+            padding: 0.9rem 3rem;
             font-family: 'Work Sans', sans-serif;
             font-weight: 600;
             font-size: 1rem;
@@ -220,10 +227,12 @@
             width: 100%;
         }
 
-        .login-card button:hover {
-            transform: translateY(-2px);
-            background: var(--accent-hover);
-            color: #fff;
+        @media (hover: hover) {
+            .login-card button:hover {
+                transform: translateY(-2px);
+                background: var(--accent-hover);
+                color: #fff;
+            }
         }
 
         .error-msg {
@@ -270,13 +279,14 @@
         /* ============ HERO ============ */
         .hero {
             min-height: 100svh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             position: relative;
             text-align: center;
-            padding: 3rem 1.5rem;
+            padding: 3rem 1.25rem;
         }
 
         .hero-card {
@@ -578,6 +588,7 @@
         /* ============ QUESTION ============ */
         .question-section {
             min-height: 100svh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -603,9 +614,9 @@
 
         .q-title {
             color: var(--text-dark);
-            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            font-size: clamp(1.9rem, 6vw, 3.5rem);
             font-style: italic;
-            line-height: 1.2;
+            line-height: 1.25;
             margin-top: 1rem;
         }
 
@@ -619,22 +630,24 @@
 
         .btn-row {
             display: flex;
-            gap: 1.5rem;
+            gap: 1.25rem;
             align-items: center;
             justify-content: center;
             flex-wrap: wrap;
             position: relative;
             min-height: 70px;
+            margin-top: 2rem;
         }
 
         .btn-yes {
             background: var(--accent);
             color: #0C1526;
             border: none;
-            padding: 1.2rem 3rem;
+            min-height: 48px;
+            padding: 1rem 2.5rem;
             font-family: 'Work Sans', sans-serif;
             font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -642,28 +655,131 @@
             letter-spacing: 0.05em;
         }
 
-        .btn-yes:hover {
-            transform: translateY(-3px) scale(1.05);
-            background: var(--accent-hover);
-            color: #fff;
-            box-shadow: 0 15px 35px rgba(233, 185, 180, 0.5);
+        @media (hover: hover) {
+            .btn-yes:hover {
+                transform: translateY(-3px) scale(1.05);
+                background: var(--accent-hover);
+                color: #fff;
+                box-shadow: 0 15px 35px rgba(233, 185, 180, 0.5);
+            }
         }
 
         .btn-no {
             background: rgba(255, 255, 255, 0.05);
             color: var(--text-muted);
             border: 1px solid rgba(233, 185, 180, 0.3);
-            padding: 1.2rem 2rem;
+            min-height: 48px;
+            padding: 1rem 1.75rem;
             font-family: 'Work Sans', sans-serif;
             font-size: 1rem;
             border-radius: 50px;
             cursor: pointer;
-            transition: background 0.3s ease;
+            transition: transform 0.2s ease, background 0.3s ease;
             position: relative;
+            touch-action: manipulation;
         }
 
-        .btn-no:hover {
-            background: rgba(255, 255, 255, 0.1);
+        @media (hover: hover) {
+            .btn-no:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: -10px;
+            z-index: 50;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ============ OPTIMIZACIONES MÓVIL ============ */
+        @media (max-width: 600px) {
+            .glass {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                border-radius: 20px;
+            }
+
+            section {
+                padding: 3.5rem 1rem;
+            }
+
+            .login-card,
+            .hero-card,
+            .question-card {
+                padding: 2.25rem 1.5rem;
+            }
+
+            .login-card h2 {
+                font-size: 1.85rem;
+            }
+
+            .letter {
+                padding: 2.25rem 1.35rem;
+            }
+
+            .letter::before {
+                font-size: 4rem;
+                top: 12px;
+                left: 16px;
+            }
+
+            .letter p {
+                font-size: 1rem;
+                line-height: 1.75;
+            }
+
+            .letter-sign {
+                margin-top: 2rem;
+                font-size: 1.25rem;
+            }
+
+            .q-heart {
+                width: 54px;
+                height: 54px;
+                margin-bottom: 1.25rem;
+            }
+
+            .btn-row {
+                gap: 1rem;
+            }
+
+            .btn-yes,
+            .btn-no {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        /* Respetar preferencia de movimiento reducido */
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                animation: none;
+            }
+
+            .floating-heart,
+            .hero-heart,
+            .scroll-cue {
+                animation: none !important;
+            }
+
+            .floating-heart {
+                display: none;
+            }
+
+            .reveal {
+                transition: none;
+                opacity: 1;
+                transform: none;
+            }
         }
 
         /* ============ CELEBRATION ============ */
@@ -801,11 +917,13 @@
 
 
     <script>
-        // Floating hearts background
+        // Corazones flotantes (menos en móvil para mejor rendimiento)
         const bg = document.getElementById('floatingBg');
         const heartSVG = `<svg viewBox="0 0 32 29" fill="rgba(255, 255, 255, 0.12)"><path d="M16 28.5 C16 28.5 1.5 19.8 1.5 9.8 C1.5 4.9 5.4 1 10.2 1 C13 1 15 2.4 16 4.3 C17 2.4 19 1 21.8 1 C26.6 1 30.5 4.9 30.5 9.8 C30.5 19.8 16 28.5 16 28.5Z"/></svg>`;
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const heartCount = prefersReducedMotion ? 0 : (window.innerWidth < 768 ? 10 : 22);
 
-        for (let i = 0; i < 22; i++) {
+        for (let i = 0; i < heartCount; i++) {
             const heart = document.createElement('div');
             heart.className = 'floating-heart';
             heart.innerHTML = heartSVG;
@@ -863,20 +981,42 @@
             if (e.key === 'Enter') attemptLogin();
         });
 
-        // FASE 2: Interactive "No" Button
+        // FASE 2: Botón interactivo "No" que esquiva sin salirse de la pantalla
         const btnNo = document.getElementById('btnNo');
         const btnRow = document.getElementById('btnRow');
         let dodgeCount = 0;
+        let currentOffsetX = 0;
+        let currentOffsetY = 0;
         const dodgeTexts = ["Permíteme pensarlo", "¿Estás segura?", "Tómate tu tiempo", "Última oportunidad", "...", "es si o ya"];
 
         function dodge() {
-            if (btnNo.textContent === "ya") return;
+            if (btnNo.textContent === "es si o ya" || btnNo.textContent === "ya") return;
 
-            const maxX = 100;
-            const maxY = 60;
-            const x = Math.random() * maxX * (Math.random() > 0.5 ? 1 : -1);
-            const y = Math.random() * maxY * (Math.random() > 0.5 ? 1 : -1);
+            const rect = btnNo.getBoundingClientRect();
+            const margin = 16;
+            // Posición base sin transform
+            const baseLeft = rect.left - currentOffsetX;
+            const baseRight = rect.right - currentOffsetX;
+            const baseTop = rect.top - currentOffsetY;
+            const baseBottom = rect.bottom - currentOffsetY;
 
+            const minX = margin - baseLeft;
+            const maxX = window.innerWidth - margin - baseRight;
+            const minY = margin - baseTop;
+            const maxY = window.innerHeight - margin - baseBottom;
+
+            const rangeX = Math.min(90, Math.max(20, (maxX - minX) / 2));
+            const rangeY = Math.min(55, Math.max(20, (maxY - minY) / 2));
+
+            let x = (Math.random() * 2 - 1) * rangeX;
+            let y = (Math.random() * 2 - 1) * rangeY;
+
+            // Limitar al área visible de la pantalla
+            x = Math.max(minX, Math.min(maxX, x));
+            y = Math.max(minY, Math.min(maxY, y));
+
+            currentOffsetX = x;
+            currentOffsetY = y;
             btnNo.style.transform = `translate(${x}px, ${y}px)`;
             dodgeCount++;
             if (dodgeCount <= dodgeTexts.length) {
@@ -894,7 +1034,7 @@
         btnNo.addEventListener('mouseenter', dodge);
         btnNo.addEventListener('click', (e) => {
             e.preventDefault();
-            if (btnNo.textContent === "ya") {
+            if (btnNo.textContent === "es si o ya" || btnNo.textContent === "ya") {
                 handleAccept();
             } else {
                 dodge();
@@ -902,7 +1042,7 @@
         });
         btnNo.addEventListener('touchstart', (e) => {
             e.preventDefault();
-            if (btnNo.textContent === "ya") {
+            if (btnNo.textContent === "es si o ya" || btnNo.textContent === "ya") {
                 handleAccept();
             } else {
                 dodge();
